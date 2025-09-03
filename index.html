@@ -521,31 +521,31 @@
             document.getElementById('finalScore').textContent = `${score}/20`;
             
             const scoreMessages = {
-                1: { text: "time to hit the books on fairblock", tweet: "🍄 i only got 1/20 time to hit the books on fairblock" },
-                2: { text: "i swear i'll understand fairyring next time", tweet: "🍄 2/20 … i swear i'll understand fairyring next time" },
-                3: { text: "at least you showed up!", tweet: "🍄 just scored 3/20 \"at least you showed up!\"" },
-                4: { text: "confidentiality is harder than it looks", tweet: "🍄 4/20 confidentiality is harder than it looks" },
-                5: { text: "baby steps into fairblock land", tweet: "🍄 scored 5/20 \"baby steps into fairblock land\"" },
-                6: { text: "not bad, not bad.", tweet: "🍄 6/20 on the fairblock quiz \"not bad, not bad.\"" },
-                7: { text: "you're learning the secret sauce", tweet: "🍄 7/20 \"you're learning the secret sauce\"" },
-                8: { text: "confidential stablecoins are calling you", tweet: "🍄 8/20 \"confidential stablecoins are calling you\"" },
-                9: { text: "double digits next time", tweet: "🍄 just hit 9/20 \"double digits next time\"" },
-                10: { text: "halfway to confidential mastery", tweet: "🍄 10/20 \"halfway to confidential mastery\"" },
-                11: { text: "the alpha is starting to unlock", tweet: "🍄 11/20 \"the alpha is starting to unlock\"" },
-                12: { text: "you're getting closer to the fairblock core", tweet: "🍄 12/20 \"you're getting closer to the fairblock core\"" },
-                13: { text: "unlucky number, but bullish progress", tweet: "🍄 13/20 \"unlucky number, but bullish progress\"" },
-                14: { text: "you're cooking with multiparty computation now", tweet: "🍄 14/20 \"you're cooking with multiparty computation now\"" },
-                15: { text: "halfway there, confidentiality vibes strong", tweet: "🍄 15/20 \"halfway there, confidentiality vibes strong\"" },
-                16: { text: "you're auction-ready like fairates", tweet: "🍄 16/20 \"you're auction-ready like fairates\"" },
-                17: { text: "compliance AND alpha… you get it", tweet: "🍄 17/20 \"compliance AND alpha… you get it\"" },
-                18: { text: "just a few more and you're pro", tweet: "🍄 18/20 \"just a few more and you're pro\"" },
-                19: { text: "you're basically a fairyKit dev now", tweet: "🍄 19/20 \"you're basically a fairyKit dev now\"" },
-                20: { text: "confidentiality = profit, and you know it", tweet: "🍄 20/20 \"confidentiality = profit, and you know it\"" }
+                1: { text: "time to hit the books on fairblock", tweet: "🍄 i only got 1/20… time to hit the books on fairblock" },
+                2: { text: "i swear i'll understand fairyring next time", tweet: "🍄 i scored 2/20 … i swear i'll understand fairyring next time" },
+                3: { text: "at least i showed up!", tweet: "🍄 just scored 3/20 — at least i showed up!" },
+                4: { text: "confidentiality is harder than it looks", tweet: "🍄 got 4/20, confidentiality is harder than it looks" },
+                5: { text: "baby steps into fairblock land", tweet: "🍄 i scored 5/20 — baby steps into fairblock land" },
+                6: { text: "not bad, not bad", tweet: "🍄 6/20 on the fairblock quiz, not bad, not bad" },
+                7: { text: "feels like i'm learning the secret sauce", tweet: "🍄 7/20 — feels like i'm learning the secret sauce" },
+                8: { text: "confidential stablecoins are calling me", tweet: "🍄 i scored 8/20, confidential stablecoins are calling me" },
+                9: { text: "double digits next time", tweet: "🍄 just hit 9/20 — double digits next time" },
+                10: { text: "halfway to confidential mastery", tweet: "🍄 10/20 — halfway to confidential mastery" },
+                11: { text: "the alpha is starting to unlock for me", tweet: "🍄 11/20 — the alpha is starting to unlock for me" },
+                12: { text: "i'm getting closer to the fairblock core", tweet: "🍄 12/20 — i'm getting closer to the fairblock core" },
+                13: { text: "unlucky number, but bullish progress", tweet: "🍄 13/20 — unlucky number, but bullish progress" },
+                14: { text: "i'm cooking with multiparty computation now", tweet: "🍄 14/20 — i'm cooking with multiparty computation now" },
+                15: { text: "three-quarters done, confidentiality vibes strong", tweet: "🍄 15/20 — three-quarters done, confidentiality vibes strong" },
+                16: { text: "i'm auction-ready like fairates", tweet: "🍄 16/20 — i'm auction-ready like fairates" },
+                17: { text: "compliance AND alpha… i get it now", tweet: "🍄 17/20 — compliance AND alpha… i get it now" },
+                18: { text: "just a few more and i'm pro", tweet: "🍄 i scored 18/20 — just a few more and i'm pro" },
+                19: { text: "basically a fairyKit dev now", tweet: "🍄 19/20 — basically a fairyKit dev now" },
+                20: { text: "confidentiality = profit, and i nailed it", tweet: "🍄 20/20 — confidentiality = profit, and i nailed it" }
             };
 
             const scoreData = scoreMessages[score] || { 
                 text: "Keep studying fairblock!", 
-                tweet: `🍄 scored ${score}/30 on the fairblock quiz!` 
+                tweet: `🍄 scored ${score}/20 on the fairblock quiz!` 
             };
             
             document.getElementById('scoreText').textContent = scoreData.text;
