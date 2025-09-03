@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fairblock Fundamentals Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #E8B4FF 0%, #D8A8FF 50%, #C89CFF 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #2563EB;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .mascot {
+            font-size: 3rem;
+            margin: 10px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #64748B;
+            margin-bottom: 30px;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .question-counter {
+            font-size: 0.9rem;
+            color: #64748B;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1E293B;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .option {
+            background: #F8FAFC;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .option:hover {
+            border-color: #CBD5E1;
+            background: #F1F5F9;
+        }
+
+        .option.selected {
+            background: #2563EB;
+            border-color: #2563EB;
+            color: white;
+        }
+
+        .option.correct {
+            background: #10B981;
+            border-color: #10B981;
+            color: white;
+        }
+
+        .option.incorrect {
+            background: #EF4444;
+            border-color: #EF4444;
+            color: white;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-secondary {
+            background: #F1F5F9;
+            color: #64748B;
+        }
+
+        .btn-secondary:hover {
+            background: #E2E8F0;
+        }
+
+        .btn-primary {
+            background: #2563EB;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1D4ED8;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn:disabled:hover {
+            background: #2563EB;
+            transform: none;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .start-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #2563EB;
+            margin-bottom: 20px;
+        }
+
+        .start-subtitle {
+            font-size: 1.2rem;
+            color: #64748B;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .results {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .score-display {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #2563EB;
+            margin: 20px 0;
+        }
+
+        .score-text {
+            font-size: 1.3rem;
+            color: #64748B;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .share-btn {
+            background: #1DA1F2;
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin: 10px;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .share-btn:hover {
+            background: #1991DA;
+            transform: translateY(-1px);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #E2E8F0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2563EB;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .quiz-card {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            .logo, .start-title {
+                font-size: 2rem;
+            }
+            
+            .question-text {
+                font-size: 1.3rem;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .score-display {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-card">
+        <div id="startScreen" class="start-screen">
+            <div class="header">
+                <h1 class="start-title">FAIRBLOCK</h1>
+                <div class="mascot">🍄</div>
+                <p class="start-subtitle">Confidentiality starts with knowledge</p>
+            </div>
+            <button class="btn btn-primary" onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <div id="quizContent" style="display: none;">
+            <div class="header">
+                <h1 class="logo">FAIRBLOCK</h1>
+                <div class="mascot">🍄</div>
+            </div>
+
+            <div class="progress-container">
+                <div class="question-counter" id="questionCounter">QUESTION 1 OF 20</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <h2 class="question-text" id="questionText"></h2>
+            <div class="options" id="options"></div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+            </div>
+        </div>
+
+        <div id="results" class="results" style="display: none;">
+            <div class="header">
+                <h1 class="logo">QUIZ COMPLETE!</h1>
+                <div class="mascot">🎉</div>
+            </div>
+            <div class="score-display" id="finalScore"></div>
+            <div class="score-text" id="scoreText"></div>
+            <a class="share-btn" id="shareBtn" target="_blank">🐦 Share on Twitter</a>
+            <br><br>
+            <button class="btn btn-primary" onclick="restartQuiz()">Retake Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "What is Fairblock?",
+                options: ["A privacy coin", "A centralized exchange", "A decentralized cryptographic computer", "A wallet provider"],
+                correct: 2
+            },
+            {
+                question: "Which chain is Fairblock's native network?",
+                options: ["Arbitrum", "Solana", "Cosmos Hub", "FairyRing"],
+                correct: 3
+            },
+            {
+                question: "What are CApps in Fairblock?",
+                options: ["Confidential applications", "Community apps", "Custom accounts", "Crypto wallets"],
+                correct: 0
+            },
+            {
+                question: "Which component plugs confidentiality into existing chains?",
+                options: ["FairyPort", "FairyNode", "FairyKit", "FairyBridge"],
+                correct: 2
+            },
+            {
+                question: "What does the Encryption SDK do?",
+                options: ["Encrypts user transactions locally", "Runs validator software", "Bridges tokens across chains", "Manages staking"],
+                correct: 0
+            },
+            {
+                question: "What does Fairblock encrypt by default?",
+                options: ["Gas fees", "Wallet addresses", "Transaction amounts and balances", "Validator rewards"],
+                correct: 2
+            },
+            {
+                question: "Why does Fairblock keep addresses transparent?",
+                options: ["Easier for marketing", "Hides identity fully", "Preserves composability and compliance", "Lowers gas fees"],
+                correct: 2
+            },
+            {
+                question: "Which cryptography is used for confidential stablecoins?",
+                options: ["Twisted ElGamal", "RSA", "SHA-256", "TFHE"],
+                correct: 0
+            },
+            {
+                question: "What is selective disclosure?",
+                options: ["Revealing all transactions to everyone", "Permanent backdoor for regulators", "Scoped, post-execution audit access", "No disclosure at all"],
+                correct: 2
+            },
+            {
+                question: "What is the difference between public and private decryption?",
+                options: ["Public = anyone can decrypt, private = restricted to whitelisted users", "Public = slower, private = faster", "Public = more expensive, private = free", "Public = encrypted, private = unencrypted"],
+                correct: 0
+            },
+            {
+                question: "What module powers sealed-bid auctions in FairyRing?",
+                options: ["x/liquidity", "x/bidder", "x/auction", "x/trade"],
+                correct: 2
+            },
+            {
+                question: "What are FaiRates?",
+                options: ["Variable-rate lending pools", "Stablecoin yield farms", "Leaderless, sealed-bid fixed-rate lending auctions", "Staking programs"],
+                correct: 2
+            },
+            {
+                question: "Why are sealed-bid auctions important?",
+                options: ["They prevent frontrunning and copy trading", "They lower validator rewards", "They reduce gas fees", "They speed up block finality"],
+                correct: 0
+            },
+            {
+                question: "Which component distributes decentralized keys to other chains?",
+                options: ["Relayers", "FairyKit", "FairyRing", "Encryption SDK"],
+                correct: 2
+            },
+            {
+                question: "What's the role of relayers in Fairblock?",
+                options: ["Store encrypted balances", "Generate ZK proofs", "Coordinate between FairyRing and destination chains", "Run compliance checks"],
+                correct: 2
+            },
+            {
+                question: "Which chains already integrated or partnered with Fairblock?",
+                options: ["Bitcoin, Dogecoin, Litecoin", "Cardano, Ripple, Polkadot", "Hyperliquid, Uniswap, CowSwap, Axelar", "Tezos, Stellar, EOS"],
+                correct: 2
+            },
+            {
+                question: "How many cumulative transactions has the testnet processed since ETHDenver 2024?",
+                options: ["6.3 million", "63 million+", "630 million", "3 million"],
+                correct: 1
+            },
+            {
+                question: "What is the compliance advantage of Fairblock over mixers?",
+                options: ["Faster bridges", "Lower gas fees", "Allows per-transaction audit keys instead of anonymity pools", "No validators needed"],
+                correct: 2
+            },
+            {
+                question: "What is the main bottleneck Fairblock solves for institutional adoption?",
+                options: ["Lack of liquidity", "Scalability limits", "Information leakage and manipulation", "High gas fees"],
+                correct: 2
+            },
+            {
+                question: "What is the advantage of modular cryptography in Fairblock?",
+                options: ["Always use FHE regardless of cost", "Use tailored lightweight schemes per use case", "Reduce validator set size", "Simplify staking rewards"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let score = 0;
+        let shuffledQuestions = [];
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function startQuiz() {
+            shuffledQuestions = shuffleArray(questions);
+            currentQuestion = 0;
+            userAnswers = [];
+            score = 0;
+            
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizContent').style.display = 'block';
+            
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const question = shuffledQuestions[currentQuestion];
+            document.getElementById('questionCounter').textContent = `QUESTION ${currentQuestion + 1} OF 20`;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectOption(index);
+                optionDiv.id = `option${index}`;
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            // Update progress bar
+            const progress = ((currentQuestion + 1) / 20) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').disabled = userAnswers[currentQuestion] === undefined;
+            document.getElementById('nextBtn').textContent = currentQuestion === 19 ? 'Finish' : 'Next';
+
+            // Restore previous answer if exists
+            if (userAnswers[currentQuestion] !== undefined) {
+                document.getElementById(`option${userAnswers[currentQuestion]}`).classList.add('selected');
+                document.getElementById('nextBtn').disabled = false;
+            }
+        }
+
+        function selectOption(index) {
+            // Remove previous selection
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selection to clicked option
+            document.getElementById(`option${index}`).classList.add('selected');
+            
+            // Store answer
+            userAnswers[currentQuestion] = index;
+            
+            // Enable next button
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < 19) {
+                currentQuestion++;
+                displayQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            // Calculate score
+            score = 0;
+            for (let i = 0; i < shuffledQuestions.length; i++) {
+                if (userAnswers[i] === shuffledQuestions[i].correct) {
+                    score++;
+                }
+            }
+
+            // Display results
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            document.getElementById('finalScore').textContent = `${score}/20`;
+            
+            const scoreMessages = {
+                1: { text: "time to hit the books on fairblock", tweet: "🍄 i only got 1/20 time to hit the books on fairblock" },
+                2: { text: "i swear i'll understand fairyring next time", tweet: "🍄 2/20 … i swear i'll understand fairyring next time" },
+                3: { text: "at least you showed up!", tweet: "🍄 just scored 3/20 \"at least you showed up!\"" },
+                4: { text: "confidentiality is harder than it looks", tweet: "🍄 4/20 confidentiality is harder than it looks" },
+                5: { text: "baby steps into fairblock land", tweet: "🍄 scored 5/20 \"baby steps into fairblock land\"" },
+                6: { text: "not bad, not bad.", tweet: "🍄 6/20 on the fairblock quiz \"not bad, not bad.\"" },
+                7: { text: "you're learning the secret sauce", tweet: "🍄 7/20 \"you're learning the secret sauce\"" },
+                8: { text: "confidential stablecoins are calling you", tweet: "🍄 8/20 \"confidential stablecoins are calling you\"" },
+                9: { text: "double digits next time", tweet: "🍄 just hit 9/20 \"double digits next time\"" },
+                10: { text: "halfway to confidential mastery", tweet: "🍄 10/20 \"halfway to confidential mastery\"" },
+                11: { text: "the alpha is starting to unlock", tweet: "🍄 11/20 \"the alpha is starting to unlock\"" },
+                12: { text: "you're getting closer to the fairblock core", tweet: "🍄 12/20 \"you're getting closer to the fairblock core\"" },
+                13: { text: "unlucky number, but bullish progress", tweet: "🍄 13/20 \"unlucky number, but bullish progress\"" },
+                14: { text: "you're cooking with multiparty computation now", tweet: "🍄 14/20 \"you're cooking with multiparty computation now\"" },
+                15: { text: "halfway there, confidentiality vibes strong", tweet: "🍄 15/20 \"halfway there, confidentiality vibes strong\"" },
+                16: { text: "you're auction-ready like fairates", tweet: "🍄 16/20 \"you're auction-ready like fairates\"" },
+                17: { text: "compliance AND alpha… you get it", tweet: "🍄 17/20 \"compliance AND alpha… you get it\"" },
+                18: { text: "just a few more and you're pro", tweet: "🍄 18/20 \"just a few more and you're pro\"" },
+                19: { text: "you're basically a fairyKit dev now", tweet: "🍄 19/20 \"you're basically a fairyKit dev now\"" },
+                20: { text: "confidentiality = profit, and you know it", tweet: "🍄 20/20 \"confidentiality = profit, and you know it\"" }
+            };
+
+            const scoreData = scoreMessages[score] || { 
+                text: "Keep studying fairblock!", 
+                tweet: `🍄 scored ${score}/30 on the fairblock quiz!` 
+            };
+            
+            document.getElementById('scoreText').textContent = scoreData.text;
+            
+            // Setup Twitter share
+            const tweetText = `${scoreData.tweet} #Fairblock #DeFi #Privacy`;
+            const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
+            document.getElementById('shareBtn').href = shareUrl;
+        }
+
+        function restartQuiz() {
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
